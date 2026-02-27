@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Studio for Easy Teachers — Qwen edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-page: #fafafa;
+            --bg-card: #ffffff;
+            --text-main: #222222;
+            --text-soft: #eeeeee;
+            --accent: #e63946;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0f0 100%);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            animation: fadeIn 0.8s ease 0.2s backwards;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            animation: fadeIn 0.8s ease 0.4s backwards;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Section */
+        section {
+            margin-bottom: 5rem;
+        }
+        
+        section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+        }
+        
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Card */
+        .card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        
+        .card pre {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Nunito', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+            border-left: 3px solid var(--accent);
+        }
+        
+        /* Copy Button */
+        .copy-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', sans-serif;
+            margin-top: 0.5rem;
+        }
+        
+        .copy-btn:hover {
+            background: #d62839;
+            transform: scale(1.05);
+        }
+        
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .copy-btn.copied {
+            background: #4caf50;
+        }
+        
+        /* Images Section */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .image-item {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .image-item p {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        
+        /* Download Button */
+        .download-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Nunito', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .download-btn:hover {
+            background: #d62839;
+            transform: scale(1.05);
+        }
+        
+        /* Files Section */
+        .files-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .file-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .file-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .file-item span {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #f0f0f0 0%, #fafafa 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+        
+        footer p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        
+        footer .signature {
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        footer .signature .dot {
+            color: var(--accent);
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#role-prompting">Role Prompting</a></li>
+            <li><a href="#reverse-prompting">Reverse Prompting</a></li>
+            <li><a href="#meta-prompting">Meta Prompting</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#exercises">Exercises</a></li>
+            <li><a href="#slides">Slides</a></li>
+            <li><a href="#images-section">Images</a></li>
+            <li><a href="#worksheets">Worksheets</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#songs">Songs</a></li>
+            <li><a href="#files">Files</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Prompt Studio for Easy Teachers</h1>
+        <p>Ready-to-use Qwen prompts for your lessons</p>
+    </div>
+
+    <div class="container">
+        <!-- Role Prompting Section -->
+        <section id="role-prompting">
+            <h2>Role Prompting</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Без роли</h3>
+                    <pre>Объясни, почему листья меняют цвет осенью.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>С ролью учителя</h3>
+                    <pre>Представь, что ты учитель биологии для младших классов.
+Объясни детям, почему листья меняют цвет осенью.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Креативная роль</h3>
+                    <pre>ты Стив из Майнкрафта, объясни степень сравнения прилагательных для детей 8–10 лет, уровень A2</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Диалог в роли</h3>
+                    <pre>ты Гарри Поттер, а я твой злейший враг.
+Давай поговорим на английском языке.
+Уровень A2.
+Объём твоих сообщений — около 80 слов.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reverse Prompting Section -->
+        <section id="reverse-prompting">
+            <h2>Reverse Prompting</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Анализ изображения</h3>
+                    <pre>Проанализируй прикреплённое изображение.
+
+Выпиши ключевые слова и словосочетания на английском языке.
+
+Требования:
+— только лексика
+— без предложений
+— без переводов</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Анализ worksheet</h3>
+                    <pre>Проанализируй прикреплённый worksheet.
+
+Определи тип задания, структуру листа, последовательность элементов и проверяемый навык.
+
+На основе анализа создай универсальный шаблон промта для генерации похожего worksheet.
+
+В шаблоне должны быть поля:
+
+— тема
+— стиль / мир
+— возраст
+— уровень
+— проверяемая грамматика или навык
+
+Шаблон должен быть пригоден для генерации изображения worksheet.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meta Prompting Section -->
+        <section id="meta-prompting">
+            <h2>Meta Prompting</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Генерация промта для стикеров</h3>
+                    <pre>Напиши промт для генерации набора стикеров квадратной формы, чтобы удобно было вырезать, с моим персонажем на белом фоне в разных позах для детей уровня A2, где я смогу менять тему, возраст и стиль.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section id="plans">
+            <h2>Plans</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Краткий план урока</h3>
+                    <pre>Составь краткий план урока.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Детальный план урока</h3>
+                    <pre>ты опытный креативный методист английского языка с хорошим чувством юмора.
+Проанализируй план урока и задания на повторение грамматики.
+Создай план урока в соответствии со всеми требованиями коммуникативной методики для детей уровня A2, 10 лет, с интересным сюжетом и переходами, чтобы дети были вовлечены в процесс.
+Это урок повторение по истории учебника: персонажи попали на планету будущего.
+В этом разделе прошли слова и грамматику как на фото.
+Длительность урока — 75 минут.
+Дети должны успеть выполнить письменные задания.
+Сделай план в виде таблицы с указанием этапа, тайминга и описанием активности на английском языке.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Teacher Talk</h3>
+                    <pre>Проанализируй предоставленный план урока.
+
+Составь слова учителя (teacher talk) для проведения этого урока для детей 10–12 лет, уровень A2.
+
+Требования:
+— фразы для каждого этапа
+— инструкции, вопросы и переходы
+— простой язык
+— результат оформить по этапам урока.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="exercises">
+            <h2>Exercises</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Fill-in-the-blank</h3>
+                    <pre>Create 5 fill-in-the-blank sentences for [уровень] learners about [тема].
+
+Requirements:
+— Use only [грамматика, например: present simple]
+— Include one funny sentence with a cat / dog / animal
+— Max 6 words per sentence
+— Provide answer key</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slides Section -->
+        <section id="slides">
+            <h2>Slides</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Minecraft: Comparatives &amp; Superlatives</h3>
+                    <pre>Create a 10-slide educational presentation for children (ages 8-10, English level A2) explaining "Comparatives and Superlatives" in the style of Minecraft.
+
+Role &amp; Tone:
+The narrator is "Steve" from Minecraft. The tone is playful, encouraging, and simple (A2 English). Use emojis frequently.
+
+Visual Style Guidelines:
+- Art Style: Flat vector illustrations featuring teenage characters and Steve in Minecraft skins.
+- Backgrounds: Minimalist. No complex buildings or landscapes. Use distinct color gradients for card backgrounds (e.g., grass green, sky blue, stone grey) to organize sections.
+- Elements: Only framed symbols, icons, and characters. Clean, child-friendly visuals.
+- UI Elements: Include visual indicators like star badges for correct rules, lock icons for "locked" levels, and a progress bar at the bottom.
+
+Slide Structure:
+1. Title Slide: "Grammar Quest: Comparatives &amp; Superlatives". Visual: Steve holding a sword, standing next to a small zombie and a giant Enderman. Text: "Let's upgrade our gear!"
+2. Concept Intro (Comparatives): Explain comparing two things. Visual: Two swords, one sharper than the other. Formula: Adjective + -er + THAN. Example: "This sword is sharper than that one."
+3. Practice Block 1 (Short Adjectives): Mini-game style slide. Task: Compare a creeper and a pig (big/bigger). Visual: Side-by-side comparison with a "&gt;" symbol.
+4. Concept Intro (Superlatives): Explain comparing three or more (the best/the biggest). Visual: Steve standing on a podium with a gold cup icon. Formula: THE + Adjective + -est. Example: "This is the sharpest sword in the world."
+5. Spelling Rules (The Craft Bench): Visual: An anvil or crafting table. List rules simply:
+   - Short words: add -er/-est.
+   - Ends in 'e': add -r/-st.
+   - CVC (Consonant-Vowel-Consonant): double the letter (big -&gt; bigger).
+   - Ends in 'y': change to 'i' (happy -&gt; happier).
+6. Long Adjectives (Potions): Explain using "more" and "most" for long words. Visual: Brewing stand with potions. Example: "This potion is more dangerous than that one."
+7. Interactive Quiz Slide: "Choose the right armor!" Question: "Diamond armor is _____ (strong) than leather armor." Options with lock icons until answered.
+8. Irregular Adjectives (Secret Chest): Special items. Good -&gt; Better -&gt; The Best. Bad -&gt; Worse -&gt; The Worst. Visual: A chest opening with glowing items.
+9. Final Challenge ("The Big Game"): Visual: A locked gate with a Cup Icon. Text: "Complete all tasks to unlock the Nether Portal!" (Note: This slide represents the final comprehensive game accessible only after previous steps).
+10. Conclusion &amp; Rewards: Visual: Steve giving a thumbs up, stars, and a checkmark emoji. Text: "Quest Complete! You are the best builder!"
+
+Constraints:
+- Keep text minimal and simple (A2 level).
+- Ensure no repetition of images within a single slide block.
+- Use dark-themed UI elements with orange accents for buttons/frames where applicable.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Images Section -->
+        <section id="images-section">
+            <h2>Images</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Генерация персонажа в сцене</h3>
+                    <pre>изобрази данного персонажа в следующей сцене — моется в ванной.
+Внешность персонажа 100% как на картинке-референсе.
+Размер 16:9.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Промт для генерации изображения</h3>
+                    <pre>напиши промт для генерации белки, которая сидит на дереве и грызёт изумрудный орешек.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worksheets Section -->
+        <section id="worksheets">
+            <h2>Worksheets</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Универсальный worksheet</h3>
+                    <pre>Создай шаблон промта для генерации универсального worksheet на подстановку слов из бокса.
+Это промт для генерации изображения worksheet.
+
+В начале шаблона указывается мир (genshin, dota, harry potter и т.д.).
+Далее поле для уровня.
+Далее проверяемая грамматика.
+
+Слова для вставки — 6, генерируются автоматически.
+
+Структура изображения:
+
+— заголовок
+— картинка на всю ширину
+— задание на описание картинки
+— бокс слов
+— 6 предложений с пропусками</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games">
+            <h2>Games</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Крестики-нолики с глаголами</h3>
+                    <pre>ты крутой дизайнер и программист игр.
+Напиши HTML-код для игры в крестики-нолики с ИИ на английском языке.
+
+3 уровня сложности.
+Чем выше уровень — тем умнее ИИ и сложнее неправильные глаголы.
+
+Перед каждым ходом ребёнок должен напечатать 2 и 3 формы неправильного глагола.
+
+Стиль: неоновый, но адаптированный под детей 10–12 лет.
+Уровень A2.
+Поле должно полностью помещаться на экран.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Who wants to be a millionaire</h3>
+                    <pre>ты крутой дизайнер и программист игр.
+Напиши HTML-код для игры Who wants to be a millionaire на английском языке.
+
+Тема: Present Simple vs Present Continuous.
+Предложения не должны повторяться.
+Добавь подсказки: phone a friend, ask the audience, 50/50.
+Справа progress bar с суммой выигрыша.
+Добавь кнопку New game.
+Стиль современный и привлекательный для детей 10–12 лет, уровень A2.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Songs Section -->
+        <section id="songs">
+            <h2>Songs</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Обучающая песня</h3>
+                    <pre>напиши обучающую песню для детей 10–12 лет, уровень A2, для закрепления Comparatives и Superlatives.
+Рифма AABB.</pre>
+                    <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files Section -->
+        <section id="files">
+            <h2>Materials</h2>
+            
+            <h3 style="margin-bottom: 1.5rem; font-family: 'Poppins', sans-serif; font-size: 1.5rem;">Images</h3>
+            <div class="images-grid">
+                <div class="image-item">
+                    <img src="images/1.jpg" alt="Image 1">
+                    <p>1.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/1.jpg', '1.jpg')">Download</button>
+                </div>
+                
+                <div class="image-item">
+                    <img src="images/2.jpg" alt="Image 2">
+                    <p>2.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/2.jpg', '2.jpg')">Download</button>
+                </div>
+                
+                <div class="image-item">
+                    <img src="images/3.jpg" alt="Image 3">
+                    <p>3.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/3.jpg', '3.jpg')">Download</button>
+                </div>
+                
+                <div class="image-item">
+                    <img src="images/4.jpg" alt="Image 4">
+                    <p>4.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/4.jpg', '4.jpg')">Download</button>
+                </div>
+                
+                <div class="image-item">
+                    <img src="images/5.jpg" alt="Image 5">
+                    <p>5.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/5.jpg', '5.jpg')">Download</button>
+                </div>
+                
+                <div class="image-item">
+                    <img src="images/6.jpg" alt="Image 6">
+                    <p>6.jpg</p>
+                    <button class="download-btn" onclick="downloadFile('images/6.jpg', '6.jpg')">Download</button>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; font-family: 'Poppins', sans-serif; font-size: 1.5rem;">Files</h3>
+            <div class="files-list">
+                <div class="file-item">
+                    <span>3s Pre-level_4_listening.pdf</span>
+                    <button class="download-btn" onclick="downloadFile('files/3s Pre-level_4_listening.pdf', '3s Pre-level_4_listening.pdf')">Download</button>
+                </div>
+                
+                <div class="file-item">
+                    <span>3s Pre-level_4_practice.pdf</span>
+                    <button class="download-btn" onclick="downloadFile('files/3s Pre-level_4_practice.pdf', '3s Pre-level_4_practice.pdf')">Download</button>
+                </div>
+                
+                <div class="file-item">
+                    <span>4-9.1.docx</span>
+                    <button class="download-btn" onclick="downloadFile('files/4-9.1.docx', '4-9.1.docx')">Download</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>AI is your assistant. You are the teacher.</p>
+        <p class="signature">Qwen Prompt Studio for Easy Teachers <span class="dot">●</span></p>
+    </footer>
+
+    <script>
+        function copyPrompt(button) {
+            const card = button.closest('.card');
+            const pre = card.querySelector('pre');
+            const text = pre.textContent;
+            
+            // Попытка использовать современный Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showCopiedState(button);
+                }).catch(err => {
+                    // Fallback для мобильных устройств
+                    fallbackCopy(text, button);
+                });
+            } else {
+                // Fallback для старых браузеров и мобильных устройств
+                fallbackCopy(text, button);
+            }
+        }
+        
+        function fallbackCopy(text, button) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.width = '2em';
+            textArea.style.height = '2em';
+            textArea.style.padding = '0';
+            textArea.style.border = 'none';
+            textArea.style.outline = 'none';
+            textArea.style.boxShadow = 'none';
+            textArea.style.background = 'transparent';
+            textArea.setAttribute('readonly', '');
+            textArea.style.opacity = '0';
+            
+            document.body.appendChild(textArea);
+            
+            // Для iOS
+            if (navigator.userAgent.match(/ipad|iphone/i)) {
+                const range = document.createRange();
+                range.selectNodeContents(textArea);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                textArea.setSelectionRange(0, 999999);
+            } else {
+                textArea.select();
+            }
+            
+            try {
+                document.execCommand('copy');
+                showCopiedState(button);
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+                button.textContent = 'Error';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function showCopiedState(button) {
+            const originalText = button.textContent;
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        }
+        
+        function downloadFile(url, filename) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.setAttribute('download', filename);
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
